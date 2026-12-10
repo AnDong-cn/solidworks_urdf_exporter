@@ -149,6 +149,10 @@ namespace SW2URDF.URDFExport
         public void ExportRobot(bool exportSTL = true, MeshExportFormat meshFormat = MeshExportFormat.STL)
         {
             stepExportFailures.Clear();
+            collisionExportFailures.Clear();
+            primaryMeshPaths.Clear();
+            collisionPathCounts.Clear();
+            PrepareCollisionExports(URDFRobot.BaseLink);
             //Setting up the progress bar
             logger.Info("Beginning the export process");
             int progressBarBound = CommonSwOperations.GetCount(URDFRobot.BaseLink);
@@ -238,6 +242,7 @@ namespace SW2URDF.URDFExport
             ImportExport.WriteRobotToCSV(URDFRobot, windowsCSVFileName);
 
             ReportSTEPFailures();
+            ReportCollisionFailures();
 
             logger.Info("Copying log file");
             CopyLogFile(package);
@@ -461,6 +466,7 @@ namespace SW2URDF.URDFExport
                     " or warnings " + warnings);
             }
             TrySaveSTEP(link, windowsMeshFilename);
+            SaveCollisionModels(link, windowsMeshFilename);
             CommonSwOperations.HideComponents(ActiveSWModel, link.SWComponents);
 
             bool success = CorrectSTLMesh(windowsMeshFilename);

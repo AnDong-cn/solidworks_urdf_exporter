@@ -14,7 +14,7 @@ VS2022 安装 `.vsconfig` 中的 .NET 桌面开发及 .NET Framework 4.8 SDK/目
 powershell -ExecutionPolicy Bypass -File scripts\Build.ps1 -Test -Installer
 ```
 
-输出为 `SW2URDF\bin\x64\Release` 和 `artifacts\installer\sw2urdfSetup-step.exe`。构建不执行 COM 注册，无需管理员权限；安装阶段才注册。安装程序保留上游安装标识和插件 COM GUID，并阻止在 SolidWorks 运行时替换文件。产品版本后缀为 `-step.1`。
+输出为 `SW2URDF\bin\x64\Release` 和 `artifacts\installer\sw2urdfSetup-step-collision.exe`。构建不执行 COM 注册，无需管理员权限；安装阶段才注册。安装程序保留上游安装标识和插件 COM GUID，并阻止在 SolidWorks 运行时替换文件。当前产品版本后缀为 `-step-collision.1`，另包含[附加干涉模型导出](COLLISION-EXPORT.md)。
 
 若暂时不能提升权限安装 VS 目标包，可将官方 NuGet 包 `Microsoft.NETFramework.ReferenceAssemblies.net48` 1.0.3 解压到 `artifacts\tools\net48`；工程会自动使用其中的 `build\.NETFramework\v4.8`。本机验证使用了此方式，测试 SDK 放在 `artifacts\tools\dotnet`，Inno Setup 6 放在 `artifacts\tools\inno`。这些工具和构建产物不会提交到 Git。
 

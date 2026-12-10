@@ -20,6 +20,8 @@ try {
         if ($LASTEXITCODE) { throw 'Test runner build failed.' }
         & "TestRunner/bin/$Configuration/net48/TestRunner.exe" TestSTEPExport "SW2URDF/bin/x64/$Configuration/SW2URDF.dll"
         if ($LASTEXITCODE) { throw 'STEP integration tests failed.' }
+        & "TestRunner/bin/$Configuration/net48/TestRunner.exe" TestCollisionExport "SW2URDF/bin/x64/$Configuration/SW2URDF.dll"
+        if ($LASTEXITCODE) { throw 'Additional collision STL integration tests failed.' }
     }
     if ($Installer) {
         if ($Configuration -ne 'Release') { throw 'Build installers from Release only.' }

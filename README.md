@@ -2,6 +2,8 @@
 
 This fork adds per-link STEP export alongside STL for SolidWorks 2025 / VS2022. See [build, validation, installation and rollback instructions](STEP-EXPORT.md).
 
+It also exports individually selected additional collision models as `<link>_collision_<index>.STL`, without changing URDF. See [selection and export instructions](COLLISION-EXPORT.md).
+
 Authored and maintained by [Stephen Brawner](brawner@gmail.com). Past supporters include [PickNik Consulting](https://picknik.ai), Verb Surgical, Open Robotics, and Willow Garage. 
 
 ## Latest Release

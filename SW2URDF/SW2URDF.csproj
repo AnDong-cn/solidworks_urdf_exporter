@@ -329,6 +329,10 @@
     <Compile Include="Test\TestCSVImportExport.cs" />
     <Compile Include="Test\TestExportHelper.cs" />
     <Compile Include="Test\TestSTEPExport.cs" />
+    <Compile Include="Test\TestCollisionExport.cs" />
+    <Compile Include="URDF\CollisionModel.cs" />
+    <Compile Include="URDFExport\ExportCollisionModels.cs" />
+    <Compile Include="URDFExport\CollisionModelSelection.cs" />
     <Compile Include="Test\TestLogger.cs" />
     <Compile Include="Test\TestMathOps.cs" />
     <Compile Include="Test\TestPropertyManager.cs" />

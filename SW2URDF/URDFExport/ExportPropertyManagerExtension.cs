@@ -313,6 +313,7 @@ namespace SW2URDF.URDFExport
         // When the selected node is changed, the previously active node needs to be saved
         public void SaveActiveNode()
         {
+            SaveCollisionSelection();
             if (previouslySelectedNode != null)
             {
                 previouslySelectedNode.Link.Name = PMTextBoxLinkName.Text;
@@ -371,7 +372,7 @@ namespace SW2URDF.URDFExport
             PMNumberBoxChildCount.Value = node.Nodes.Count;
 
             //Selecting the associated link components
-            CommonSwOperations.SelectComponents(ActiveSWModel, node.Link.SWComponents, true, PMSelection.Mark);
+            FillSelections(node.Link);
 
             //Setting joint properties
             if (!node.IsBaseNode && node.Parent != null)

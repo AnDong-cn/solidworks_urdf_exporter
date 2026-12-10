@@ -110,6 +110,7 @@ namespace SW2URDF.URDFExport
         {
             AssemblyDoc assyDoc = (AssemblyDoc)model;
             List<Component2> componentsToShow = new List<Component2>();
+            List<Component2> componentsToHide = new List<Component2>();
             object[] varComps = assyDoc.GetComponents(false);
             foreach (Component2 comp in varComps)
             {
@@ -117,8 +118,12 @@ namespace SW2URDF.URDFExport
                 {
                     componentsToShow.Add(comp);
                 }
+                else componentsToHide.Add(comp);
             }
             ShowComponents(model, componentsToShow);
+            // Showing a visible child can also show its hidden parent subassembly.
+            // Restore explicit hidden flags after all show operations have completed.
+            if (componentsToHide.Count > 0) HideComponents(model, componentsToHide);
         }
 
         //Shows the components in the list. Useful  for exporting STLs
@@ -218,6 +223,8 @@ namespace SW2URDF.URDFExport
         // through the child nodes
         public static void LoadSWComponents(ModelDoc2 model, LinkNode node, List<string> problemLinks)
         {
+            if (node.Link.CollisionModels == null) node.Link.CollisionModels = new List<CollisionModel>();
+            foreach (CollisionModel item in node.Link.CollisionModels) item.Resolve(model);
             logger.Info("Loading SolidWorks components for " +
                 node.Link.Name + " from " + model.GetPathName());
 

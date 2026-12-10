@@ -51,6 +51,9 @@ namespace SW2URDF.URDF
 
         public List<Component2> SWComponents;
 
+        [DataMember(EmitDefaultValue = false)]
+        public List<CollisionModel> CollisionModels = new List<CollisionModel>();
+
         [DataMember]
         public List<byte[]> SWComponentPIDs;
 
@@ -181,6 +184,9 @@ namespace SW2URDF.URDF
 
             SWMainComponent = externalLink.SWMainComponent;
             SWMainComponentPID = externalLink.SWMainComponentPID;
+
+            CollisionModels = externalLink.CollisionModels == null ? new List<CollisionModel>() :
+                externalLink.CollisionModels.Select(item => item.Clone()).ToList();
 
             isFixedFrame = externalLink.isFixedFrame;
         }

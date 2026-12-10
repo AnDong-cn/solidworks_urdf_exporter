@@ -385,6 +385,14 @@ namespace SW2URDF.URDFExport
                     LoadFromCSV();
                     break;
 
+                case CollisionRemoveID:
+                    RemoveCollisionSelection(false);
+                    break;
+
+                case CollisionClearID:
+                    RemoveCollisionSelection(true);
+                    break;
+
                 default:
                     break;
             }
@@ -471,6 +479,15 @@ namespace SW2URDF.URDFExport
 
         void IPropertyManagerPage2Handler9.OnSelectionboxListChanged(int Id, int Count)
         {
+            if (Id == CollisionSelectionID)
+            {
+                try { SaveCollisionSelection(); }
+                catch (Exception e)
+                {
+                    logger.Error("Could not save the additional collision selection.", e);
+                    MessageBox.Show("Could not add the collision model: " + e.Message);
+                }
+            }
             // Move focus to next selection box if right-mouse button pressed
             PMPage.SetCursor((int)swPropertyManagerPageCursors_e.swPropertyManagerPageCursors_Advance);
         }
@@ -478,6 +495,7 @@ namespace SW2URDF.URDFExport
         bool IPropertyManagerPage2Handler9.OnSubmitSelection(
             int Id, object Selection, int SelType, ref string ItemText)
         {
+            if (Id == CollisionSelectionID) return Selection is Component2 || Selection is Body2;
             // This method must return true for selections to occur
             return true;
         }
@@ -865,6 +883,7 @@ namespace SW2URDF.URDFExport
             PMSelection.AllowMultipleSelectOfSameEntity = false;
             PMSelection.Height = 50;
             PMSelection.SetSelectionFilters(filterObj);
+            SetupCollisionSelection();
 
             //Create the number box label
             //Create the link name text box label
